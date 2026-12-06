@@ -30,7 +30,7 @@ The public demo uses a **simulated CRM**, not a live HubSpot connection. A [sepa
 
 ## Run it
 
-1. Install the project dependencies with `npm ci`.
+1. Use Node.js 24, then install the project dependencies with `npm ci`.
 2. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
 3. For persistent storage and n8n, follow [the setup guide](docs/setup.md).
 4. Run the automated checks with `npm test`.
