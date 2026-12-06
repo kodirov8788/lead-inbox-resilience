@@ -2,6 +2,8 @@
 
 **A lead should survive a CRM outage.** This Next.js portfolio demo saves a fictional inquiry before attempting CRM delivery, shows when it needs a retry, and demonstrates why an uncertain response must not create a duplicate.
 
+**Review the project:** Start with the [60-second walkthrough](docs/demo-walkthrough.md) and [verification record](docs/verification.md). The hosted preview is protected for owner review; a public, no-login demo is not published.
+
 ## Try the three cases
 
 | Pick a scenario | What you should see |
@@ -26,7 +28,7 @@ flowchart LR
   Status --> App
 ```
 
-The public demo uses a **simulated CRM**, not a live HubSpot connection. A [separate developer-test-only HubSpot script](docs/setup.md#4-optional-a-real-provider-test-separate-from-the-click-through-demo) illustrates how to upsert the same synthetic inquiry by its unique key. Without Supabase, the app uses simulated storage: temporary in-memory storage locally, or a signed browser cookie if `DEMO_SESSION_SECRET` is set. Neither is evidence of durable database storage. The cookie mode is limited to ten fictional inquiries; do not use it for personal data. The first demo uses a visible retry step by design. It does not claim that a background worker is running.
+The click-through demo uses a **simulated CRM**, not a live HubSpot connection. A [separate developer-test-only HubSpot script](docs/setup.md#4-optional-a-real-provider-test-separate-from-the-click-through-demo) illustrates how to upsert the same synthetic inquiry by its unique key. Without Supabase, the app uses simulated storage: temporary in-memory storage locally, or a signed browser cookie if `DEMO_SESSION_SECRET` is set. Neither is evidence of durable database storage. The cookie mode is limited to ten fictional inquiries; do not use it for personal data. The first demo uses a visible retry step by design. It does not claim that a background worker is running.
 
 ## Run it
 

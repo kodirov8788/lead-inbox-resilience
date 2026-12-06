@@ -26,7 +26,7 @@ You can try the first demo locally without connecting a service. Follow this gui
 1. Import the separate repository into Vercel, using the Next.js framework preset.
 2. Set the server-only variables in the intended preview or production environment. Use test credentials, never a real client’s credentials.
    To try the simulated preview without Supabase, set only `DEMO_SESSION_SECRET`. The signed cookie holds demo state for the current browser; it is not encrypted and is limited to ten fictional records. The n8n endpoint requires Supabase, so leave the workflow unpublished in cookie mode.
-3. Check the deployment plan’s terms before using this in commercial promotion. The public click-through path does **not** need Vercel Cron; it uses a visible retry. On Hobby, legacy Vercel Cron supports at most one run per day. [Vercel deployments](https://vercel.com/docs/deployments) · [Cron limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing)
+3. Check the deployment plan’s terms before using this in commercial promotion. The click-through demo does **not** need Vercel Cron; it uses a visible retry. On Hobby, legacy Vercel Cron supports at most one run per day. [Vercel deployments](https://vercel.com/docs/deployments) · [Cron limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing)
 4. Open the preview as an external visitor and run the three [acceptance scenarios](architecture.md#acceptance-tests). If the preview is protected, grant access through Vercel rather than weakening production settings.
 
 ## 3. Connect n8n to the synthetic retry endpoint
@@ -45,7 +45,7 @@ flowchart LR
   Destination --> Result["Processed and synced counts"]
 ```
 
-**Verification status:** the original JSON was imported into local n8n 2.50.7. A temporary copy executed against a local stub, which verified the POST path, JSON body, and Header Auth. This does not imply a published n8n instance or a live HubSpot connection.
+**Verification status:** the workflow was imported into n8n 2.50.7 and run manually with Header Auth from the Mac against local Next.js and a live, isolated Supabase test database. The inquiry synced after a simulated lost acknowledgement, with exactly one CRM record. See the [verification record](verification.md). No hosted n8n schedule or live HubSpot connection was enabled.
 
 **Scope:** this workflow does not send email, read a user inbox or write to HubSpot. The sample URL and credentials must be set in your own environment before the workflow can run. It intentionally fails without authentication or a configured persistent demo backend.
 
@@ -54,7 +54,7 @@ flowchart LR
 The [HubSpot smoke-test script](../n8n/hubspot-test-deal.mjs) checks the official Account Details API before it writes anything. It **rejects standard accounts, nonmatching portal IDs, and unverified account types**. It writes a single fictional deal to the confirmed developer test portal, not a contact, email, or real lead. It is not connected to the public app or scheduled n8n worker.
 
 1. Create a separate [HubSpot developer test account](https://developers.hubspot.com/developer-platform-basics). Configure an access token for that developer test portal; it must be able to read account details and write deals, without unnecessary scopes. If account verification is unavailable to that credential, stop rather than bypassing the check.
-2. In that portal, create a unique single-line text property on **Deals**, with internal name `lead_inbox_demo_inquiry_id`. Use a test-only pipeline and stage with no real automations. Get their internal IDs. If the selected test portal does not allow unique deal properties, continue using the public mock; do not substitute an email or switch to production. [Unique properties](https://developers.hubspot.com/docs/api-reference/legacy/crm/properties/guide) · [Deal properties and pipeline IDs](https://developers.hubspot.com/docs/api-reference/legacy/crm/objects/deals/guide)
+2. In that portal, create a unique single-line text property on **Deals**, with internal name `lead_inbox_demo_inquiry_id`. Use a test-only pipeline and stage with no real automations. Get their internal IDs. If the selected test portal does not allow unique deal properties, continue using the simulated CRM; do not substitute an email or switch to production. [Unique properties](https://developers.hubspot.com/docs/api-reference/legacy/crm/properties/guide) · [Deal properties and pipeline IDs](https://developers.hubspot.com/docs/api-reference/legacy/crm/objects/deals/guide)
 3. Keep these settings in ignored `.env.hubspot.local`, outside screenshots and workflow exports:
 
    ```dotenv
