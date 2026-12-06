@@ -35,6 +35,7 @@ The public demo uses a **simulated CRM**, not a live HubSpot connection. A [sepa
 3. For persistent storage and n8n, follow [the setup guide](docs/setup.md).
 4. Run the automated checks with `npm test`.
 5. See [architecture and failure tests](docs/architecture.md) for what the demo proves.
+6. See the [verification record](docs/verification.md) for what was actually tested.
 
 ### O‘zbekcha qisqa yo‘riqnoma
 
