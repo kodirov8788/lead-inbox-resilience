@@ -1,0 +1,52 @@
+{
+  "name": "Lead Inbox — retry synthetic inquiries",
+  "active": false,
+  "nodes": [
+    {
+      "id": "793b987c-b004-448a-b028-5b8384b10350",
+      "name": "Run once to test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "6f4f8e35-8493-4ed2-8b0c-8cd3da039875",
+      "name": "Every 5 minutes (when published)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 200],
+      "parameters": {
+        "rule": {"interval": [{"field": "minutes", "minutesInterval": 5}]}
+      }
+    },
+    {
+      "id": "6139f35a-44d8-4f6c-9f17-16ef8c479ad7",
+      "name": "Retry pending inquiries",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [300, 80],
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-lead-inbox.example.invalid/api/automation/retry",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "{\"limit\":5}",
+        "options": {"timeout": 15000}
+      }
+    }
+  ],
+  "connections": {
+    "Run once to test": {
+      "main": [[{"node": "Retry pending inquiries", "type": "main", "index": 0}]]
+    },
+    "Every 5 minutes (when published)": {
+      "main": [[{"node": "Retry pending inquiries", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"},
+  "pinData": {}
+}
