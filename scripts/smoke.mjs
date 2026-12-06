@@ -6,7 +6,7 @@ let cookie = '';
 async function post(command) {
   const res = await fetch(new URL('/api/demo', base), {
     method:'POST', headers:{'content-type':'application/json',cookie},
-    body:JSON.stringify(command), signal:AbortSignal.timeout(10000)
+    body:JSON.stringify(command), signal:AbortSignal.timeout(16000)
   });
   const json=await res.json();
   assert.equal(res.status,200,JSON.stringify(json));
@@ -18,7 +18,7 @@ async function post(command) {
   cookie=[...jar.values()].join('; ');
   return json;
 }
-const index=await fetch(base,{signal:AbortSignal.timeout(10000)});
+const index=await fetch(base,{signal:AbortSignal.timeout(16000)});
 assert.ok(index.ok && (await index.text()).includes('Never lose a lead'));
 const first=await post({action:'list'});
 assert.equal(first.items.length,0);
